@@ -86,7 +86,7 @@ export default function MultiSchoolHero() {
             <HeroContainer>
                 <TextContent>
                     <Tag>Gestão Multi-Unidades</Tag>
-                    <Title>Uma Plataforma.<br/><span>Infinitas Escolas.</span></Title>
+                    <Title>Sistema para redes de escolas: uma plataforma.<br/><span>Infinitas escolas.</span></Title>
                     <Subtitle>
                         Centralize a gestão da sua rede de ensino.
                         Alterne entre unidades com um clique, acesse relatórios consolidados e dê a cada pessoa o acesso certo em cada filial.

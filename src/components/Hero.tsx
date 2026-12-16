@@ -416,7 +416,7 @@ export default function Hero() {
                 <HeroContent>
                     <TextContent>
                         <MainHeading>
-                            O Ecossistema Completo de Captação, Matrículas e Atendimento para <strong>Escolas</strong>
+                            O CRM Completo de Captação, Matrículas e Atendimento para <strong>Escolas Particulares</strong>
                         </MainHeading>
 
                         <Subtitle>

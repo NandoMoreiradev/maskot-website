@@ -465,7 +465,7 @@ export default function TasksHero() {
                             <CheckSquare /> Gestão de Tarefas & Operações Escolares
                         </Tag>
                         <MainHeading>
-                            Sua Escola Organizada. <strong>Sem Post-its nem Prazos Perdidos.</strong>
+                            Gestão de tarefas para escolas: sem Post-its <strong>nem prazos perdidos.</strong>
                         </MainHeading>
                         <Subtitle>
                             Centralize as demandas de todos os setores da escola em um só lugar. Acompanhe fluxos no Kanban, delegue responsabilidades com checklists e meça o tempo da equipe com precisão.

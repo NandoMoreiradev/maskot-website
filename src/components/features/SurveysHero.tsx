@@ -340,7 +340,7 @@ export default function SurveysHero() {
                         </Tag>
                         
                         <MainHeading>
-                            Descubra o que os pais <strong>realmente pensam</strong>
+                            Pesquisa de satisfação para escolas: descubra o que os pais <strong>realmente pensam</strong>
                         </MainHeading>
 
                         <Subtitle>

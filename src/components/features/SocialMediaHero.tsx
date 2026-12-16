@@ -379,7 +379,7 @@ export default function SocialMediaHero() {
                         </Tag>
                         
                         <MainHeading>
-                            Do post ao lead, <strong>sem sair do Maskot</strong>
+                            Redes sociais para escolas: do post ao lead, <strong>sem sair do Maskot</strong>
                         </MainHeading>
 
                         <Subtitle>

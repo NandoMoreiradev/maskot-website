@@ -343,7 +343,7 @@ export default function CrmHero() {
                         </Tag>
                         
                         <MainHeading>
-                            O Fim das Planilhas de Excel na <strong>Gestão de Matrículas</strong>
+                            O Fim das Planilhas de Excel no <strong>Funil de Matrículas</strong>
                         </MainHeading>
 
                         <Subtitle>

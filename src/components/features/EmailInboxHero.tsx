@@ -626,7 +626,7 @@ export default function EmailInboxHero() {
                         </Tag>
 
                         <MainHeading>
-                            Os e-mails da escola centralizados, <strong>com histórico do lead e caixas compartilhadas</strong>
+                            E-mail integrado ao CRM da escola, <strong>com histórico do lead e caixas compartilhadas</strong>
                         </MainHeading>
 
                         <Subtitle>

@@ -29,6 +29,7 @@ export async function generateMetadata(
     return {
       title: page.data.meta_title || `${asText(page.data.title)} | Maskot`,
       description: page.data.meta_description || 'Documento Legal da Plataforma Maskot Edu.',
+      alternates: { canonical: `https://www.maskotedu.com.br/legal/${params.uid}` },
       robots: {
         index: true,
         follow: true,

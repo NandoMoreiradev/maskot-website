@@ -432,7 +432,7 @@ export default function VoiceHero() {
                         </Tag>
 
                         <MainHeading>
-                            O telefone da escola dentro do CRM, <strong>com a Mia atendendo quando a equipe não puder</strong>
+                            Telefone no CRM para escolas, <strong>com a Mia atendendo quando a equipe não puder</strong>
                         </MainHeading>
 
                         <Subtitle>

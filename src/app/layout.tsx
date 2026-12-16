@@ -21,17 +21,17 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Maskot Edu | Captação e Matrículas para Escolas Particulares',
+    default: 'CRM para Escolas Particulares | Maskot Edu',
     template: '%s | Maskot',
   },
-  description: 'Ecossistema que une marketing, comercial e atendimento com IA para escolas particulares captarem mais alunos e fecharem mais matrículas. Experimente grátis.',
+  description: 'CRM para escolas particulares com IA: funil de matrículas, WhatsApp, agendamento de visitas e automações. Capte mais alunos. Experimente grátis.',
   metadataBase: new URL('https://www.maskotedu.com.br'),
   alternates: {
     canonical: 'https://www.maskotedu.com.br',
   },
   openGraph: {
-    title: 'Maskot Edu | Captação e Matrículas para Escolas Particulares',
-    description: 'Ecossistema que une marketing, comercial e atendimento com IA para escolas particulares captarem mais alunos e fecharem mais matrículas.',
+    title: 'CRM para Escolas Particulares | Maskot Edu',
+    description: 'CRM para escolas particulares com IA: funil de matrículas, WhatsApp, agendamento de visitas e automações. Capte mais alunos e feche mais matrículas.',
     url: 'https://www.maskotedu.com.br',
     siteName: 'Maskot',
     locale: 'pt_BR',
