@@ -14,6 +14,9 @@ import CTASection from '@/components/CTASection'
 import RecentPostsSection from '@/components/RecentPostsSection'
 import PartnersTeaser from '@/components/PartnersTeaser'
 import VideoTeaser from '@/components/VideoTeaser'
+import JsonLd from '@/components/JsonLd'
+import { faqs } from '@/lib/faqs'
+import { SITE_URL } from '@/lib/seo'
 
 const LOGOS_DIR = 'logos-escolas'
 const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.svg', '.webp'])
@@ -35,11 +38,53 @@ function getSchoolLogos(): SchoolLogo[] {
         }))
 }
 
+const HOME_JSON_LD = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            '@id': `${SITE_URL}/#organization`,
+            name: 'Maskot Edu',
+            url: SITE_URL,
+            logo: `${SITE_URL}/logo_maskot_website.png`,
+            email: 'contato@maskotedu.com.br',
+            sameAs: ['https://instagram.com/maskotedu', 'https://facebook.com/maskotedu'],
+        },
+        {
+            '@type': 'WebSite',
+            '@id': `${SITE_URL}/#website`,
+            url: SITE_URL,
+            name: 'Maskot Edu',
+            inLanguage: 'pt-BR',
+            publisher: { '@id': `${SITE_URL}/#organization` },
+        },
+        {
+            '@type': 'SoftwareApplication',
+            name: 'Maskot Edu: CRM para escolas particulares',
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web',
+            inLanguage: 'pt-BR',
+            description: 'CRM para escolas particulares com IA: funil de matrículas, WhatsApp, agendamento de visitas e automações para captar mais alunos.',
+            url: SITE_URL,
+            publisher: { '@id': `${SITE_URL}/#organization` },
+        },
+        {
+            '@type': 'FAQPage',
+            mainEntity: faqs.map(faq => ({
+                '@type': 'Question',
+                name: faq.q,
+                acceptedAnswer: { '@type': 'Answer', text: faq.a },
+            })),
+        },
+    ],
+}
+
 export default function Home() {
     const schoolLogos = getSchoolLogos()
 
     return (
         <>
+            <JsonLd data={HOME_JSON_LD} />
             <Hero />
             <SchoolsSection logos={schoolLogos} />
             <ProblemSection />

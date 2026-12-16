@@ -57,6 +57,7 @@ export async function generateMetadata(
     return {
       title: `${asText(page.data.title)} | Cases`,
       description: asText(page.data.challenge)?.substring(0, 160) || 'Case de sucesso de escola parceira do Maskot Edu',
+      alternates: { canonical: `https://www.maskotedu.com.br/cases/${params.uid}` },
     };
   } catch {
     return {
