@@ -375,7 +375,7 @@ const ModulesGrid = styled.div`
   gap: 1.5rem;
 
   @media (max-width: ${props => props.theme.breakpoints.md}) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 `
 
@@ -452,6 +452,12 @@ const PlanBadge = styled.span<{ $grow?: boolean }>`
   color: ${props => props.$grow ? '#C2410C' : '#15803D'};
   border: 1px solid ${props => props.$grow ? '#FFEDD5' : '#DCFCE7'};
   white-space: nowrap;
+  min-width: 0;
+
+  @media (max-width: ${props => props.theme.breakpoints.md}) {
+    white-space: normal;
+    line-height: 1.3;
+  }
 `
 
 const SectionLabel = styled.span`
