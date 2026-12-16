@@ -385,7 +385,7 @@ export default function WhatsAppHero() {
                         </Tag>
                         
                         <MainHeading>
-                            Todos os canais da sua escola numa fila só, <strong>com a Mia respondendo na hora</strong>
+                            WhatsApp para escolas: todos os canais numa fila só, <strong>com a Mia respondendo na hora</strong>
                         </MainHeading>
 
                         <Subtitle>

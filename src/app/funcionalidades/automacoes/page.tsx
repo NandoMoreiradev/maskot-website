@@ -6,14 +6,14 @@ import AutomationsHero from '@/components/features/AutomationsHero'
 import AutomationsDeepDive from '@/components/features/AutomationsDeepDive'
 
 export const metadata: Metadata = {
-    title: 'Automação de Marketing para Escolas',
-    description: 'Automatize o envio de WhatsApp, E-mail e Tarefas. Garanta que nenhum pai fique sem resposta e aumente sua conversão de matrículas.',
+    title: 'Automação de WhatsApp para Escolas',
+    description: 'Automação de WhatsApp, e-mail e tarefas para escolas. Nenhuma família fica sem resposta e a conversão de matrículas aumenta, 24 horas por dia.',
     alternates: {
         canonical: 'https://www.maskotedu.com.br/funcionalidades/automacoes',
     },
     openGraph: {
-        title: 'Automação de Marketing para Escolas | Maskot',
-        description: 'Sua secretaria funcionando 24/7. Descubra como automatizar a captação de alunos.',
+        title: 'Automação de WhatsApp para Escolas | Maskot',
+        description: 'Sua secretaria funcionando 24/7. Automatize o WhatsApp e a captação de alunos da escola.',
         url: 'https://www.maskotedu.com.br/funcionalidades/automacoes',
         images: ['/og-automacoes.png'], // Sugestão para o futuro: criar imagens específicas por feature
     }

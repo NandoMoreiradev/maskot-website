@@ -514,7 +514,7 @@ export default function LandingPagesHero() {
                             <span className="new">Novo</span> <Sparkles /> Crie landing pages conversando com a Mia
                         </Tag>
                         <MainHeading>
-                            Sua landing page nasce numa <strong>conversa com a Mia.</strong>
+                            Landing page para escolas: ela nasce numa <strong>conversa com a Mia.</strong>
                         </MainHeading>
                         <Subtitle>
                             Conte o que a escola quer divulgar e a Mia escreve a página completa em código, com a logo e as cores da escola, enquanto você acompanha a prévia ao vivo. Ajuste conversando, ou monte do seu jeito no editor visual de arrastar e soltar. Cada contato cai direto no CRM, com a origem da campanha.

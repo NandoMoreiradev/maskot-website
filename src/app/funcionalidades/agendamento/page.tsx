@@ -7,7 +7,7 @@ import VisitsDeepDive from '@/components/features/VisitsDeepDive'
 
 export const metadata: Metadata = {
     title: 'Agendamento de Visitas Escolares Online',
-    description: 'Sistema de agendamento de visitas escolares integrado ao WhatsApp. Elimine faltas e facilite a vida dos pais com uma agenda online.',
+    description: 'Agendamento de visitas escolares online, integrado ao WhatsApp e ao CRM. Os pais escolhem o horário por link, com lembretes que reduzem faltas.',
     alternates: {
         canonical: 'https://www.maskotedu.com.br/funcionalidades/agendamento',
     },

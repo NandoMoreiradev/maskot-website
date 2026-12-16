@@ -347,7 +347,7 @@ export default function VisitsHero() {
                         </Tag>
                         
                         <MainHeading>
-                            Acabe com o Ping-Pong de <strong>Horários no WhatsApp</strong>
+                            Agendamento de visitas escolares sem o ping-pong de <strong>horários no WhatsApp</strong>
                         </MainHeading>
 
                         <Subtitle>

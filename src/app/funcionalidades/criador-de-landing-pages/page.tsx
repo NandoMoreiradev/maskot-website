@@ -7,16 +7,16 @@ import LandingPagesMiaDeepDive from '@/components/features/LandingPagesMiaDeepDi
 import LandingPagesDeepDive from '@/components/features/LandingPagesDeepDive'
 import LandingPagesFaq from '@/components/features/LandingPagesFaq'
 
-const DESCRIPTION = 'Crie landing pages para escolas conversando com a Mia, a IA do Maskot Edu: ela escreve a página em código, com prévia ao vivo, agenda de visitas real, formulários, pesquisas e origens de lead ligados ao CRM. Ou monte no editor visual de arrastar e soltar.'
+const DESCRIPTION = 'Crie landing pages para escolas conversando com a Mia, a IA do Maskot Edu. Prévia ao vivo, agenda de visitas, formulários e leads direto no CRM.'
 
 export const metadata: Metadata = {
-    title: 'Criador de Landing Pages para Escolas com IA',
+    title: 'Landing Page para Escolas com IA',
     description: DESCRIPTION,
     alternates: {
         canonical: 'https://www.maskotedu.com.br/funcionalidades/criador-de-landing-pages',
     },
     openGraph: {
-        title: 'Criador de Landing Pages para Escolas com IA | Maskot Edu',
+        title: 'Landing Page para Escolas com IA | Maskot Edu',
         description: DESCRIPTION,
         url: 'https://www.maskotedu.com.br/funcionalidades/criador-de-landing-pages',
         type: 'website',

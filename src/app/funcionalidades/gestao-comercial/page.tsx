@@ -7,8 +7,8 @@ import CrmDeepDive from '@/components/features/CrmDeepDive'
 import CrmFeatures from '@/components/features/CrmFeatures'
 
 export const metadata: Metadata = {
-    title: 'Gestão Comercial e Funil de Matrículas',
-    description: 'Organize seu funil de matrículas escolar com Kanban, listas inteligentes e automação. O fim das planilhas de Excel na sua escola.',
+    title: 'Funil de Matrículas Escolar: CRM Kanban para Escolas',
+    description: 'Organize o funil de matrículas da escola com Kanban, listas inteligentes e automação. CRM para escolas que acaba com as planilhas de Excel.',
     alternates: {
         canonical: 'https://www.maskotedu.com.br/funcionalidades/gestao-comercial',
     },

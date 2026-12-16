@@ -336,7 +336,7 @@ export default function AutomationsHero() {
                         </Tag>
                         
                         <MainHeading>
-                            Coloque sua Secretaria no <strong>Piloto Automático</strong>
+                            Automação de WhatsApp para escolas: sua secretaria no <strong>piloto automático</strong>
                         </MainHeading>
 
                         <Subtitle>
