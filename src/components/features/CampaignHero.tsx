@@ -487,7 +487,7 @@ export default function CampaignHero() {
                             <Megaphone /> Campanhas de Matrícula & Marketing Escolar
                         </Tag>
                         <MainHeading>
-                            O fim das planilhas de marketing <strong>na sua escola.</strong>
+                            Campanhas de matrícula: o fim das planilhas de marketing <strong>na sua escola.</strong>
                         </MainHeading>
                         <Subtitle>
                             Planeje orçamentos, crie copies persuasivas com Inteligência Artificial e rastreie o ROI de cada canal de captação. Saiba exatamente de onde vem cada matrícula em tempo real.

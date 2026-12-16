@@ -476,7 +476,7 @@ export default function OnboardingHero() {
                             <UserCheck /> Onboarding de Alunos & Sucesso Escolar
                         </Tag>
                         <MainHeading>
-                            A Primeira Impressão <strong>Define a Retenção.</strong>
+                            Onboarding de alunos: a primeira impressão <strong>define a retenção.</strong>
                         </MainHeading>
                         <Subtitle>
                             Garanta que todo novo aluno tenha uma acolhida impecável. Padronize a entrada, automatize checklists de documentos e encante as famílias desde o primeiro dia de aula.

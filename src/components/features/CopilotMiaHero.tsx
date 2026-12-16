@@ -226,7 +226,7 @@ export default function CopilotMiaHero() {
                     />
                 </ImageWrapper>
                 <Tag>Inteligência Artificial Nativa</Tag>
-                <Title>Conheça a Mia, sua nova <br/><span>Copilota de IA</span></Title>
+                <Title>IA para escolas: conheça a Mia, sua nova <br/><span>Copilota de IA</span></Title>
                 <Subtitle>
                     A Mia não é apenas um chat. Ela entende o contexto da sua escola, age como uma verdadeira copilota — invocando ferramentas, analisando leads, criando mensagens e entregando o briefing do seu dia antes mesmo de você pedir.
                 </Subtitle>

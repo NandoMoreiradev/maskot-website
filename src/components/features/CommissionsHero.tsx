@@ -479,7 +479,7 @@ export default function CommissionsHero() {
                             <BadgeDollarSign /> Gestão de Comissões Comerciais
                         </Tag>
                         <MainHeading>
-                            Fim das Planilhas de Comissão. <strong>Transparência e Controle Total.</strong>
+                            Comissão de matrículas sem planilhas. <strong>Transparência e controle total.</strong>
                         </MainHeading>
                         <Subtitle>
                             Automatize o cálculo de comissões do time comercial e da secretaria. Gere recibos formais em um clique, configure regras de estorno (clawback) e elimine erros no fechamento do mês.

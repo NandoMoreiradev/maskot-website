@@ -493,7 +493,7 @@ export default function MarketingJourneysHero() {
                             <GitBranch /> Automação de Funis & Jornadas
                         </Tag>
                         <MainHeading>
-                            Transforme Interessados em Alunos com <strong>Jornadas Inteligentes.</strong>
+                            Régua de relacionamento para escolas: transforme interessados em alunos com <strong>jornadas inteligentes.</strong>
                         </MainHeading>
                         <Subtitle>
                             Não perca matrículas por falta de acompanhamento. Monte funis automáticos que disparam a mensagem certa por WhatsApp, E-mail e SMS na hora certa, reagindo em tempo real ao comportamento dos pais.

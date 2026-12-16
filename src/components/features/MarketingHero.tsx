@@ -483,7 +483,7 @@ export default function MarketingHero() {
                             <Megaphone /> Automação de Marketing Escolar
                         </Tag>
                         <MainHeading>
-                            Campanhas que Enchem as <strong>Salas de Aula da sua Escola.</strong>
+                            E-mail marketing para escolas: campanhas que enchem as <strong>salas de aula.</strong>
                         </MainHeading>
                         <Subtitle>
                             Pare de enviar mensagens genéricas sem resposta. Crie réguas de relacionamento multicanal no WhatsApp, E-mail e SMS, disparadas automaticamente pelo comportamento dos pais no CRM.

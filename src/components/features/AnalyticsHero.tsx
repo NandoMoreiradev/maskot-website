@@ -401,7 +401,7 @@ export default function AnalyticsHero() {
                         </Tag>
                         
                         <MainHeading>
-                            Pare de Achar. <strong>Comece a Saber.</strong>
+                            Relatórios de matrículas: pare de achar. <strong>Comece a saber.</strong>
                         </MainHeading>
 
                         <Subtitle>

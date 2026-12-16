@@ -441,7 +441,7 @@ export default function DriveHero() {
                         </Tag>
 
                         <MainHeading>
-                            Os documentos da escola em um só lugar, <strong>com quem pode ver cada pasta sob o seu controle</strong>
+                            Drive de documentos para escolas, <strong>com quem pode ver cada pasta sob o seu controle</strong>
                         </MainHeading>
 
                         <Subtitle>
