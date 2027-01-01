@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import EduPreviewHero from '@/components/edu-preview/EduPreviewHero'
 import EduPreviewHighlights from '@/components/edu-preview/EduPreviewHighlights'
 import EduPreviewModules from '@/components/edu-preview/EduPreviewModules'
+import EduPreviewAI from '@/components/edu-preview/EduPreviewAI'
 import EduPreviewFamilyAndStudent from '@/components/edu-preview/EduPreviewFamilyAndStudent'
 import EduPreviewEventsFlow from '@/components/edu-preview/EduPreviewEventsFlow'
 import EduPreviewSecurity from '@/components/edu-preview/EduPreviewSecurity'
+import EduPreviewPricing from '@/components/edu-preview/EduPreviewPricing'
 import EduPreviewFaq from '@/components/edu-preview/EduPreviewFaq'
 import EduPreviewCTA from '@/components/edu-preview/EduPreviewCTA'
 
@@ -38,9 +40,11 @@ export default function EduPreviewPage() {
       <EduPreviewHero />
       <EduPreviewHighlights />
       <EduPreviewModules />
+      <EduPreviewAI />
       <EduPreviewFamilyAndStudent />
       <EduPreviewEventsFlow />
       <EduPreviewSecurity />
+      <EduPreviewPricing />
       <EduPreviewFaq />
       <EduPreviewCTA />
     </>
