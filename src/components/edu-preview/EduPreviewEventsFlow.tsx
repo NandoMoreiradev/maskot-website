@@ -162,22 +162,22 @@ const STEPS = [
     step: '02',
     icon: CheckCircle2,
     color: '#16A34A',
-    title: 'RSVP + lista de espera',
+    title: 'Confirmação de presença + espera',
     text: 'Famílias confirmam presença pela web ou app — e a secretaria também registra em papel. Controle automático de vagas e espera.',
   },
   {
     step: '03',
     icon: ReceiptText,
     color: '#EA580C',
-    title: 'Pagamento & NFS-e',
-    text: 'Para eventos pagos, gere cobrança avulsa integrada ao Asaas com baixa automática, opção de isenção e emissão de NFS-e (Focus NFe).',
+    title: 'Pagamento pelo Maskot Pay',
+    text: 'Para eventos pagos, gere cobrança avulsa integrada ao Maskot Pay com baixa automática, opção de isenção e nota fiscal de serviço.',
   },
   {
     step: '04',
     icon: QrCode,
     color: '#7C3AED',
-    title: 'Check-in/out por QR Code',
-    text: 'No dia do evento, faça a leitura do QR Code da carteirinha (ou registro manual) e exporte a lista de presença em CSV.',
+    title: 'Entrada e saída por QR Code',
+    text: 'No dia do evento, faça a leitura do QR Code da carteirinha (ou registro manual) e exporte a lista de presença em planilha.',
   },
   {
     step: '05',
@@ -231,12 +231,12 @@ export default function EduPreviewEventsFlow() {
           <ChannelsText>
             <h4>Notificações em 4 canais integrados</h4>
             <p>
-              Configuráveis por escola com templates e gatilhos editáveis de e-mail para manter as famílias sempre informadas.
+              Configuráveis por escola, com mensagens e horários de envio personalizáveis para manter as famílias sempre informadas.
             </p>
           </ChannelsText>
           <ChannelPills>
             <ChannelPill>
-              <Smartphone size={15} /> Push no App
+              <Smartphone size={15} /> Aviso no App
             </ChannelPill>
             <ChannelPill>
               <MessageSquareText size={15} /> WhatsApp

@@ -91,7 +91,7 @@ const HIGHLIGHTS = [
     color: '#0F766E',
     title: 'Segurança e conformidade',
     description:
-      'Isolamento multi-escola (RLS), dados sensíveis criptografados, LGPD e conformidade com o ECA Digital.',
+      'Cada escola em ambiente isolado, dados sensíveis protegidos, LGPD e conformidade com o ECA Digital.',
   },
 ]
 

@@ -205,7 +205,7 @@ export default function EduPreviewFamilyAndStudent() {
           <PortalCard $variant="student">
             <CardTop>
               <Badge $bg="#F0FDF4" $color="#15803D">
-                <Lock size={14} /> Rota isolada /aluno/*
+                <Lock size={14} /> Ambiente exclusivo do aluno
               </Badge>
               <Badge $bg="#F8FAFC" $color="#475569">
                 Estudantes

@@ -76,8 +76,8 @@ const ITEMS = [
   {
     icon: Database,
     color: '#2563EB',
-    title: 'Isolamento multi-escola (RLS)',
-    text: 'Cada escola opera com dados isolados diretamente no banco via Row Level Security, impedindo acesso cruzado.',
+    title: 'Isolamento total entre escolas',
+    text: 'Cada escola opera em seu próprio ambiente protegido, garantindo que nenhuma informação seja misturada ou acessada por outra instituição.',
   },
   {
     icon: Lock,

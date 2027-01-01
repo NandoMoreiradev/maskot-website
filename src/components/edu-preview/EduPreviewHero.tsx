@@ -230,12 +230,15 @@ const MockupCol = styled.div`
 `
 
 const MockupShell = styled.div`
-  background: rgba(255, 255, 255, 0.96);
+  background: #ffffff;
   border: 1px solid ${props => props.theme.colors.borderLight};
   border-radius: 20px;
-  box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.12);
   overflow: hidden;
-  backdrop-filter: blur(8px);
+
+  @media (max-width: 768px) {
+    box-shadow: 0 8px 22px -8px rgba(15, 23, 42, 0.1);
+  }
 `
 
 const MockupTopBar = styled.div`
@@ -488,7 +491,7 @@ export default function EduPreviewHero() {
                   </div>
                   <div>
                     <h4>Eventos completos</h4>
-                    <p>RSVP, cobrança Asaas, NFS-e e álbum no Drive</p>
+                    <p>Confirmação de presença, cobrança pelo Maskot Pay e álbum no Drive</p>
                   </div>
                 </ModulePill>
                 <ModulePill $accent="#16A34A">
@@ -496,7 +499,7 @@ export default function EduPreviewHero() {
                     <Wallet size={16} />
                   </div>
                   <div>
-                    <h4>Financeiro & DRE</h4>
+                    <h4>Maskot Pay & Financeiro</h4>
                     <p>Pix, boleto, cartão, contratos e contas a pagar</p>
                   </div>
                 </ModulePill>
@@ -519,7 +522,7 @@ export default function EduPreviewHero() {
               >
                 <span>
                   <HeartHandshake size={15} />
-                  Portal do Aluno isolado (/aluno/*) com consentimento parental
+                  Portal do Aluno em ambiente seguro com autorização dos pais
                 </span>
                 <em style={{ background: '#16A34A' }}>
                   <ShieldCheck size={11} style={{ display: 'inline', marginRight: 3 }} />

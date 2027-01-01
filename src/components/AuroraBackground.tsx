@@ -35,19 +35,28 @@ const BackgroundWrapper = styled.div`
   width: 100%;
   height: 100%;
   overflow: hidden;
-  z-index: -3; 
+  z-index: -3;
   background: #FFFFFF; /* Fundo claro */
+  contain: layout paint;
 `
 
 const Blob = styled.div`
   position: absolute;
-  filter: blur(100px);
+  filter: blur(80px);
   border-radius: 50%;
-  opacity: 0.35; /* Opacidade reduzida para não sobrecarregar o branco */
+  opacity: 0.32; /* Opacidade reduzida para não sobrecarregar o branco */
   animation-duration: 20s;
   animation-iteration-count: infinite;
   animation-timing-function: ease-in-out;
   pointer-events: none;
+  will-change: transform;
+
+  @media (max-width: 768px) {
+    filter: none;
+    animation: none;
+    opacity: 0.22;
+    will-change: auto;
+  }
 `
 
 const BlobBlue = styled(Blob)`
@@ -121,6 +130,10 @@ const Cross = styled.div`
   pointer-events: none;
   opacity: 0.1; /* Cruzes escuras e transparentes */
   animation: ${float} 10s ease-in-out infinite;
+
+  @media (max-width: 768px) {
+    animation: none;
+  }
   
   &::before, &::after {
     content: '';

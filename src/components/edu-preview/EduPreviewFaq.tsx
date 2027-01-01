@@ -76,12 +76,12 @@ const FAQS = [
     a: 'Não. O Portal e App da Família centralizam boletim, frequência, agenda, tarefas, horários, comunicados, pedidos, autorizações, eventos, ocorrências compartilhadas, financeiro, contratos, carteirinha digital e chat por setor em um único lugar.',
   },
   {
-    q: 'Como funcionam as cobranças e a emissão de NFS-e?',
-    a: 'O módulo financeiro possui integração estruturada com Asaas (Pix, boleto e cartão com baixa automática) e Focus NFe para emissão de NFS-e. Isso vale tanto para mensalidades e serviços extras quanto para eventos pagos.',
+    q: 'Como funcionam as cobranças e a emissão de notas fiscais?',
+    a: 'Pelo Maskot Pay, a escola emite e recebe cobranças via Pix, boleto e cartão com baixa automática e emissão integrada de nota fiscal de serviço. Isso vale tanto para mensalidades e serviços extras quanto para eventos pagos.',
   },
   {
     q: 'Como o Maskot Edu protege os dados de crianças e adolescentes?',
-    a: 'Os dados são isolados por escola no banco (RLS), com criptografia para CPF e ficha de saúde, controle de acesso por cargo/setor, ferramentas LGPD e Portal do Aluno isolado (/aluno/*) com autorização parental obrigatória conforme o art. 14 da LGPD e o ECA Digital (Lei 15.211/2025).',
+    a: 'Cada escola opera em ambiente isolado e protegido, com criptografia para CPF e ficha de saúde, controle de acesso por cargo/setor, ferramentas LGPD e Portal do Aluno separado com autorização obrigatória dos responsáveis, conforme o art. 14 da LGPD e o ECA Digital (Lei 15.211/2025).',
   },
   {
     q: 'O Educacenso já está incluído?',
