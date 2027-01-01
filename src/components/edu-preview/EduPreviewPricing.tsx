@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import styled, { css } from 'styled-components'
 import { ArrowRight, Check, Sparkles } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
@@ -21,13 +21,48 @@ const Section = styled.section`
   }
 `
 
-const Grid = styled.div`
+const ToggleRow = styled.div`
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.25rem;
+`
+
+const ToggleTrack = styled.div`
+  display: inline-flex;
+  background: #e2e8f0;
+  padding: 0.3rem;
+  border-radius: 9999px;
+  gap: 0.25rem;
+`
+
+const ToggleBtn = styled.button<{ $active: boolean }>`
+  border: none;
+  border-radius: 9999px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  background: ${props => (props.$active ? '#FFFFFF' : 'transparent')};
+  color: ${props =>
+    props.$active ? props.theme.colors.textDark : props.theme.colors.textMedium};
+  box-shadow: ${props => (props.$active ? props.theme.shadows.sm : 'none')};
+`
+
+const CardsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
   align-items: stretch;
 
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 560px) {
     grid-template-columns: 1fr;
   }
 `
@@ -35,28 +70,25 @@ const Grid = styled.div`
 const Card = styled.div<{ $popular?: boolean }>`
   background: ${props => props.theme.colors.white};
   border-radius: 18px;
-  padding: 1.75rem 1.5rem;
+  padding: 1.6rem 1.25rem;
   border: ${props =>
     props.$popular
       ? `2px solid ${props.theme.colors.primary}`
       : `1px solid ${props.theme.colors.borderLight}`};
   box-shadow: ${props =>
     props.$popular
-      ? '0 14px 32px -12px rgba(37, 99, 235, 0.22)'
+      ? '0 14px 30px -12px rgba(37, 99, 235, 0.22)'
       : props.theme.shadows.sm};
   position: relative;
   display: flex;
   flex-direction: column;
+  text-align: center;
 
   ${props =>
     props.$popular &&
     css`
-      background: linear-gradient(180deg, #f4faff 0%, #ffffff 28%);
+      background: linear-gradient(180deg, #f4faff 0%, #ffffff 30%);
     `}
-
-  @media (max-width: 640px) {
-    padding: 1.5rem 1.25rem;
-  }
 `
 
 const PopularTag = styled.span`
@@ -66,99 +98,74 @@ const PopularTag = styled.span`
   transform: translateX(-50%);
   background: ${props => props.theme.gradients.primary};
   color: #ffffff;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  padding: 0.28rem 0.9rem;
+  padding: 0.26rem 0.85rem;
   border-radius: 9999px;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 `
 
-const PlanName = styled.h3`
-  font-size: 1.2rem;
+const TierLabel = styled.span`
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: ${props => props.theme.colors.textMedium};
+  margin-bottom: 0.35rem;
+`
+
+const TierName = styled.h3`
+  font-size: 1.18rem;
   font-weight: 800;
   color: ${props => props.theme.colors.textDark};
-  margin: 0 0 0.3rem;
-  text-align: center;
+  margin: 0 0 1rem;
 `
 
-const PlanFor = styled.p`
-  font-size: 0.86rem;
-  color: ${props => props.theme.colors.textMedium};
-  margin: 0 0 1.25rem;
-  text-align: center;
-  min-height: 2.3rem;
-`
-
-const PriceBox = styled.div`
-  text-align: center;
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 1px solid ${props => props.theme.colors.borderLight};
-
-  strong {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: ${props => props.theme.colors.textDark};
-    letter-spacing: -0.02em;
-  }
+const PriceValue = styled.div`
+  font-size: 2rem;
+  font-weight: 800;
+  color: ${props => props.theme.colors.textDark};
+  letter-spacing: -0.03em;
+  line-height: 1.1;
 
   span {
-    display: block;
-    font-size: 0.82rem;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: ${props => props.theme.colors.textMedium};
-    margin-top: 0.25rem;
+    margin-left: 0.15rem;
   }
 `
 
-const Inherits = styled.p`
-  font-size: 0.82rem;
+const MiaPill = styled.div<{ $active: boolean }>`
+  margin: 1rem auto 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: ${props => props.theme.colors.primary};
-  margin: 0 0 0.65rem;
-`
-
-const List = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  flex: 1;
-`
-
-const ListItem = styled.li`
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  color: ${props => props.theme.colors.text};
-  line-height: 1.45;
-
-  svg {
-    width: 16px;
-    height: 16px;
-    color: ${props => props.theme.colors.success};
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
+  background: ${props => (props.$active ? '#FFF7ED' : '#F1F5F9')};
+  color: ${props => (props.$active ? '#C2410C' : '#64748B')};
+  border: 1px solid ${props => (props.$active ? '#FFEDD5' : '#E2E8F0')};
 `
 
 const CTA = styled.button<{ $primary?: boolean }>`
+  margin-top: auto;
   width: 100%;
-  padding: 0.85rem 1.2rem;
+  padding: 0.82rem 1rem;
   border-radius: 10px;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
   ${props =>
@@ -167,11 +174,11 @@ const CTA = styled.button<{ $primary?: boolean }>`
           background: ${props.theme.gradients.primary};
           color: #ffffff;
           border: none;
-          box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+          box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
 
           &:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
           }
         `
       : css`
@@ -186,8 +193,88 @@ const CTA = styled.button<{ $primary?: boolean }>`
         `}
 `
 
+const TableCard = styled.div`
+  margin-top: 2rem;
+  background: #ffffff;
+  border: 1px solid ${props => props.theme.colors.borderLight};
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: ${props => props.theme.shadows.sm};
+`
+
+const TableHeader = styled.div`
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid ${props => props.theme.colors.borderLight};
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  h4 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: ${props => props.theme.colors.textDark};
+  }
+
+  span {
+    font-size: 0.82rem;
+    color: ${props => props.theme.colors.textMedium};
+    font-weight: 500;
+  }
+`
+
+const TableScroll = styled.div`
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+`
+
+const Table = styled.table`
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.92rem;
+  }
+
+  th {
+    background: #f8fafc;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: ${props => props.theme.colors.textMedium};
+  }
+
+  td strong {
+    color: ${props => props.theme.colors.textDark};
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .mia-col {
+    color: #c2410c;
+    font-weight: 700;
+  }
+
+  .with-ai-col {
+    background: #f4faff;
+    font-weight: 700;
+    color: ${props => props.theme.colors.primaryDark};
+  }
+`
+
 const IncludedStrip = styled.div`
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
   padding: 1rem 1.25rem;
   background: #ffffff;
   border: 1px solid ${props => props.theme.colors.borderLight};
@@ -249,7 +336,7 @@ const MultiUnitBanner = styled.div`
 `
 
 const SmallOutlineBtn = styled.button`
-  padding: 0.65rem 1.2rem;
+  padding: 0.68rem 1.2rem;
   border-radius: 10px;
   background: transparent;
   border: 1px solid ${props => props.theme.colors.primary};
@@ -274,69 +361,52 @@ const Disclaimer = styled.p`
   color: ${props => props.theme.colors.textMedium};
   font-size: 0.82rem;
   line-height: 1.55;
-  margin: 1.35rem auto 0;
+  margin: 1.25rem auto 0;
   max-width: 720px;
 `
 
-const PLANS = [
+const TIERS = [
   {
-    name: 'Essencial',
-    for: 'Escolas em estruturação que querem sair das planilhas',
-    price: 'Sob consulta',
-    detail: 'Proposta de acordo com o número de alunos',
-    features: [
-      'Acadêmico completo (séries, turmas, diário e boletim)',
-      'Secretaria, documentos verificáveis e carteirinha digital',
-      'Portal e App da Família + chat por setor',
-      'Funil de matrícula e rematrícula',
-      'Suporte por chat na plataforma',
-    ],
-    cta: 'Solicitar proposta',
+    alunos: 'Até 100',
+    withoutAi: 'R$ 990',
+    withAi: 'R$ 1.390',
+    miaReplies: '500',
     popular: false,
   },
   {
-    name: 'Crescimento',
-    for: 'Colégios que querem unir gestão, eventos, Maskot Pay e IA',
-    price: 'Sob consulta',
-    detail: 'O plano mais completo para a maioria das escolas',
-    inherits: 'Tudo do Essencial +',
-    features: [
-      'Maskot Pay (Pix, boleto, cartão e nota fiscal de serviço)',
-      'Módulo completo de Eventos + álbum no Maskot Drive',
-      'Portaria inteligente com leitura de QR Code',
-      'Inteligência Artificial (Mia) no atendimento e na rotina',
-      'Relatórios avançados e resumo financeiro do mês',
-    ],
-    cta: 'Quero este plano',
+    alunos: '101 a 200',
+    withoutAi: 'R$ 1.690',
+    withAi: 'R$ 2.390',
+    miaReplies: '1.000',
+    popular: false,
+  },
+  {
+    alunos: '201 a 500',
+    withoutAi: 'R$ 2.690',
+    withAi: 'R$ 3.690',
+    miaReplies: '2.000',
     popular: true,
   },
   {
-    name: 'Escala',
-    for: 'Grandes colégios e grupos com múltiplas unidades',
-    price: 'Sob consulta',
-    detail: 'Condições sob medida para grandes operações',
-    inherits: 'Tudo do Crescimento +',
-    features: [
-      'Franquias ampliadas de IA e armazenamento no Drive',
-      'Gestão multi-unidades e permissões avançadas',
-      'RH básico com exportação para a contabilidade',
-      'Gerente de sucesso dedicado',
-      'Suporte prioritário na implantação e operação',
-    ],
-    cta: 'Falar com consultor',
+    alunos: '501 a 1.000',
+    withoutAi: 'R$ 3.990',
+    withAi: 'R$ 5.290',
+    miaReplies: '3.000',
     popular: false,
   },
 ]
 
 const INCLUDED_IN_ALL = [
   'Usuários ilimitados',
-  'Implantação guiada',
-  'Segurança e LGPD',
-  'Portal do Aluno seguro',
-  'Atualizações contínuas',
+  'Acadêmico, Secretaria e Portaria',
+  'Eventos e Maskot Drive',
+  'Maskot Pay e contratos',
+  'Portal da Família e do Aluno',
+  'Implantação guiada e LGPD',
 ]
 
 export default function EduPreviewPricing() {
+  const [withAi, setWithAi] = useState(true)
   const openContact = () => window.dispatchEvent(new Event('open-contact-modal'))
 
   return (
@@ -345,41 +415,104 @@ export default function EduPreviewPricing() {
         <SectionHeader $maxWidth="760px">
           <Eyebrow>Planos e Preços</Eyebrow>
           <SectionTitle>
-            Um plano que acompanha o <GradientText>tamanho da sua escola</GradientText>
+            Valor simples, por <GradientText>faixa de alunos</GradientText>
           </SectionTitle>
           <SectionSubtitle>
-            Sem surpresas por quantidade de professores ou funcionários: montamos a proposta de acordo com o porte e os módulos que fazem sentido para a sua realidade.
+            Escolha se deseja incluir a Inteligência Artificial (Mia) no atendimento e na rotina da escola. Sem cobrança extra por professor ou funcionário.
           </SectionSubtitle>
         </SectionHeader>
 
-        <Grid>
-          {PLANS.map(plan => (
-            <Card key={plan.name} $popular={plan.popular}>
-              {plan.popular && <PopularTag>Mais escolhido</PopularTag>}
-              <PlanName>{plan.name}</PlanName>
-              <PlanFor>{plan.for}</PlanFor>
-              <PriceBox>
-                <strong>{plan.price}</strong>
-                <span>{plan.detail}</span>
-              </PriceBox>
-              {plan.inherits && <Inherits>{plan.inherits}</Inherits>}
-              <List>
-                {plan.features.map(feature => (
-                  <ListItem key={feature}>
-                    <Check aria-hidden="true" />
-                    <span>{feature}</span>
-                  </ListItem>
-                ))}
-              </List>
-              <CTA type="button" $primary={plan.popular} onClick={openContact}>
-                {plan.cta} <ArrowRight size={16} aria-hidden="true" />
+        <ToggleRow>
+          <ToggleTrack role="tablist" aria-label="Modalidade do plano">
+            <ToggleBtn
+              role="tab"
+              type="button"
+              aria-selected={withAi}
+              $active={withAi}
+              onClick={() => setWithAi(true)}
+            >
+              <Sparkles size={15} color={withAi ? '#EA580C' : '#64748B'} />
+              Com IA (Mia)
+            </ToggleBtn>
+            <ToggleBtn
+              role="tab"
+              type="button"
+              aria-selected={!withAi}
+              $active={!withAi}
+              onClick={() => setWithAi(false)}
+            >
+              Sem IA
+            </ToggleBtn>
+          </ToggleTrack>
+        </ToggleRow>
+
+        <CardsGrid>
+          {TIERS.map(tier => (
+            <Card key={tier.alunos} $popular={tier.popular}>
+              {tier.popular && <PopularTag>Mais escolhido</PopularTag>}
+              <TierLabel>Alunos ativos</TierLabel>
+              <TierName>{tier.alunos}</TierName>
+              <PriceValue>
+                {withAi ? tier.withAi : tier.withoutAi}
+                <span>/mês</span>
+              </PriceValue>
+              <MiaPill $active={withAi}>
+                {withAi ? (
+                  <>
+                    <Sparkles size={13} /> {tier.miaReplies} respostas da Mia/mês
+                  </>
+                ) : (
+                  'Sem respostas da Mia'
+                )}
+              </MiaPill>
+              <CTA type="button" $primary={tier.popular} onClick={openContact}>
+                Quero este plano <ArrowRight size={15} aria-hidden="true" />
               </CTA>
             </Card>
           ))}
-        </Grid>
+        </CardsGrid>
+
+        <TableCard>
+          <TableHeader>
+            <h4>Tabela completa</h4>
+            <span>Valores mensais por faixa de alunos</span>
+          </TableHeader>
+          <TableScroll>
+            <Table>
+              <thead>
+                <tr>
+                  <th>Alunos</th>
+                  <th>Sem IA</th>
+                  <th className="with-ai-col">Com IA</th>
+                  <th>Respostas da Mia</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TIERS.map(tier => (
+                  <tr key={tier.alunos}>
+                    <td>
+                      <strong>{tier.alunos}</strong>
+                    </td>
+                    <td>{tier.withoutAi}</td>
+                    <td className="with-ai-col">{tier.withAi}</td>
+                    <td className="mia-col">{tier.miaReplies}</td>
+                  </tr>
+                ))}
+                <tr>
+                  <td>
+                    <strong>Acima de 1.000</strong>
+                  </td>
+                  <td>Sob consulta</td>
+                  <td className="with-ai-col">Sob consulta</td>
+                  <td>Sob medida</td>
+                </tr>
+              </tbody>
+            </Table>
+          </TableScroll>
+        </TableCard>
 
         <IncludedStrip>
-          <StripLabel>Em todos os planos</StripLabel>
+          <StripLabel>Em todas as faixas</StripLabel>
           {INCLUDED_IN_ALL.map(item => (
             <StripItem key={item}>
               <Check aria-hidden="true" /> {item}
@@ -391,19 +524,19 @@ export default function EduPreviewPricing() {
           <div>
             <strong>
               <Sparkles size={16} color="#2563EB" />
-              Sua escola tem mais de uma unidade?
+              Acima de 1.000 alunos ou mais de uma unidade?
             </strong>
             <p>
-              Adicione filiais e acompanhe todas as unidades do grupo em um só painel com condição especial.
+              Montamos uma proposta sob medida para grandes colégios e grupos escolares.
             </p>
           </div>
           <SmallOutlineBtn type="button" onClick={openContact}>
-            Cotar para grupo escolar
+            Falar com consultor
           </SmallOutlineBtn>
         </MultiUnitBanner>
 
         <Disclaimer>
-          Os valores variam conforme o porte da escola, o número de alunos ativos e os módulos opcionais escolhidos. Usuários ilimitados em todos os planos e implantação guiada pela nossa equipe.
+          Usuários ilimitados em todas as faixas. Valores sujeitos a condição especial no lançamento do Maskot Edu.
         </Disclaimer>
       </Container>
     </Section>
